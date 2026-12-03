@@ -114,8 +114,8 @@ poner_imagen "$nueva"
 arranca=si
 compose up -d --wait --wait-timeout 180 api caddy || arranca=no
 if [ "$arranca" = si ] && ! git_ diff --quiet "$git_anterior" HEAD -- infra/Caddyfile; then
-  compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile || true
-  decir "e. Caddy ha releído su configuración."
+  compose up -d --no-deps --force-recreate caddy || true
+  decir "e. Caddy recreado con su configuración nueva."
 fi
 
 # ---------------------------------------------------------------- f. ¿Funciona?
@@ -136,7 +136,7 @@ if [ -n "$anterior" ]; then
   poner_imagen "$anterior"
   compose up -d --wait --wait-timeout 180 api caddy || true
   if ! git_ diff --quiet "$version" "$git_anterior" -- infra/Caddyfile; then
-    compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile || true
+    compose up -d --no-deps --force-recreate caddy || true
   fi
   if sana "$anterior"; then
     decir "== VUELTA ATRÁS HECHA: sigue en marcha la anterior ($anterior)."

@@ -48,3 +48,9 @@
 http://:8081 {
 	reverse_proxy umami:3000
 }
+
+# n8n: vive aparte (/opt/n8n en el servidor), enchufado a la red portfolio_default.
+n8n.mateorodriguez.solutions {
+	import seguridad
+	reverse_proxy n8n:5678
+}
